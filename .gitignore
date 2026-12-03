@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Environment & local DB state
+.env
+.env.local
+server/data/*.sqlite
+server/data/*.sqlite-*
+*.sqlite
+*.db
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+coverage/
+.nyc_output/

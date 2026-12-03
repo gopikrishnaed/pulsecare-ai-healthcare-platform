@@ -1,0 +1,31 @@
+{
+  "team_name": "Team 4",
+  "project_title": "AI-Powered Healthcare Appointment and Remote Patient Monitoring Platform (PulseCare AI)",
+  "members": [
+    {
+      "name": "Gopi Krishna E D",
+      "roll_number": "2024510063",
+      "github_url": "https://github.com/gopikrishnaed/pulsecare-ai-healthcare-platform"
+    },
+    {
+      "name": "Pranavi A",
+      "roll_number": "2024510009",
+      "github_url": "https://github.com/<pranavi-github-username>/pulsecare-ai-healthcare-platform"
+    },
+    {
+      "name": "Anu K",
+      "roll_number": "2024510010",
+      "github_url": "https://github.com/<anu-github-username>/pulsecare-ai-healthcare-platform"
+    },
+    {
+      "name": "Deiva Prithvi Raaj P",
+      "roll_number": "2024510060",
+      "github_url": "https://github.com/<deiva-github-username>/pulsecare-ai-healthcare-platform"
+    },
+    {
+      "name": "Nitish Kannan R",
+      "roll_number": "2024510008",
+      "github_url": "https://github.com/<nitish-github-username>/pulsecare-ai-healthcare-platform"
+    }
+  ]
+}

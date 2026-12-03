@@ -1,0 +1,52 @@
+name: PulseCare AI CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install server and client dependencies
+        run: |
+          npm --prefix server ci
+          npm --prefix client ci
+
+      - name: Run backend lint & syntax checks
+        run: npm run lint
+
+      - name: Run automated unit & integration tests
+        run: npm test
+
+      - name: Build React production bundle
+        run: npm run build
+
+  docker-verify:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t pulsecare-ai:ci .
+
+      - name: Smoke test containerized API health endpoint
+        run: |
+          docker run -d --name pulsecare-smoke -p 5000:5000 pulsecare-ai:ci
+          sleep 4
+          curl -f http://localhost:5000/api/health
+          docker rm -f pulsecare-smoke
